@@ -7,12 +7,12 @@ class CartProvider extends ChangeNotifier {
 
   List<CartItem> get items => List.unmodifiable(_items);
 
-  // Total quantity of all cart items
+
   int get totalItems {
     return _items.fold(0, (sum, item) => sum + item.quantity);
   }
 
-  // Subtotal calculation
+
   double get subtotal {
     return _items.fold(
       0,
@@ -20,17 +20,17 @@ class CartProvider extends ChangeNotifier {
     );
   }
 
-  // 10% discount if subtotal is above 2000
+
   double get discount {
     return subtotal > 2000 ? subtotal * 0.10 : 0;
   }
 
-  // Final total
+
   double get finalTotal {
     return subtotal - discount;
   }
 
-  // Add product to cart
+
   void addToCart(Product product) {
     final index = _items.indexWhere(
           (item) => item.product.id == product.id,
@@ -47,7 +47,7 @@ class CartProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Increase quantity
+
   void increaseQuantity(int productId) {
     final index = _items.indexWhere(
           (item) => item.product.id == productId,
@@ -59,7 +59,7 @@ class CartProvider extends ChangeNotifier {
     }
   }
 
-  // Decrease quantity
+
   void decreaseQuantity(int productId) {
     final index = _items.indexWhere(
           (item) => item.product.id == productId,
@@ -76,7 +76,7 @@ class CartProvider extends ChangeNotifier {
     }
   }
 
-  // Remove product
+
   void removeFromCart(int productId) {
     _items.removeWhere(
           (item) => item.product.id == productId,
@@ -85,7 +85,7 @@ class CartProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Clear entire cart
+
   void clearCart() {
     _items.clear();
     notifyListeners();
