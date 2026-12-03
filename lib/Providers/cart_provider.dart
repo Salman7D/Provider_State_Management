@@ -1,17 +1,22 @@
 import 'package:assignment_12/Core/cart_item.dart';
 import 'package:assignment_12/Core/product.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
 
 class CartProvider extends ChangeNotifier {
   final List<CartItem> _items = [];
 
-  List<CartItem> get items => List.unmodifiable(_items);
+  String _searchQuery = '';
+  String _selectedCategory = 'All';
 
+  String get searchQuery => _searchQuery;
+  String get selectedCategory => _selectedCategory;
+
+  List<CartItem> get items => List.unmodifiable(_items);
 
   int get totalItems {
     return _items.fold(0, (sum, item) => sum + item.quantity);
   }
-
 
   double get subtotal {
     return _items.fold(
@@ -20,16 +25,23 @@ class CartProvider extends ChangeNotifier {
     );
   }
 
-
   double get discount {
     return subtotal > 2000 ? subtotal * 0.10 : 0;
   }
-
 
   double get finalTotal {
     return subtotal - discount;
   }
 
+  void updateSearchQuery(String query) {
+    _searchQuery = query;
+    notifyListeners();
+  }
+
+  void updateCategory(String category) {
+    _selectedCategory = category;
+    notifyListeners();
+  }
 
   void addToCart(Product product) {
     final index = _items.indexWhere(
@@ -39,14 +51,11 @@ class CartProvider extends ChangeNotifier {
     if (index >= 0) {
       _items[index].quantity++;
     } else {
-      _items.add(
-        CartItem(product: product),
-      );
+      _items.add(CartItem(product: product));
     }
 
     notifyListeners();
   }
-
 
   void increaseQuantity(int productId) {
     final index = _items.indexWhere(
@@ -58,7 +67,6 @@ class CartProvider extends ChangeNotifier {
       notifyListeners();
     }
   }
-
 
   void decreaseQuantity(int productId) {
     final index = _items.indexWhere(
@@ -76,7 +84,6 @@ class CartProvider extends ChangeNotifier {
     }
   }
 
-
   void removeFromCart(int productId) {
     _items.removeWhere(
           (item) => item.product.id == productId,
@@ -84,7 +91,6 @@ class CartProvider extends ChangeNotifier {
 
     notifyListeners();
   }
-
 
   void clearCart() {
     _items.clear();
